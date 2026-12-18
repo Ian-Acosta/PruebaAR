@@ -84,23 +84,27 @@
             }
         });
     </script>
-    <style>
+    <script>
+        const obtenerCamaraOriginal =
+            navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
 
-        #arjs-video {
-            position: fixed !important;
-            inset: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: cover !important;
-        }
+        navigator.mediaDevices.getUserMedia = function (opciones) {
 
-        a-scene {
-            position: fixed !important;
-            inset: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-        }
-    </style>
+            if (opciones && opciones.video && typeof opciones.video === 'object') {
+                opciones = {
+                    ...opciones,
+                    video: {
+                        ...opciones.video,
+                        width: { ideal: 720 },
+                        height: { ideal: 1280 },
+                        facingMode: { ideal: 'environment' }
+                    }
+                };
+            }
+
+            return obtenerCamaraOriginal(opciones);
+        };
+    </script>
 </head>
 
 <body style="margin: 0; overflow: hidden;">
