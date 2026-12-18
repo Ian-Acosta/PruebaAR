@@ -49,6 +49,15 @@
 
     async function cargarCamaras() {
         try {
+            // Solicitar permiso para acceder a la cámara
+            const permiso = await navigator.mediaDevices.getUserMedia({
+                video: true
+            });
+
+            // Detener la cámara temporal
+            permiso.getTracks().forEach(track => track.stop());
+
+            // Obtener las cámaras disponibles
             const dispositivos =
                 await navigator.mediaDevices.enumerateDevices();
 
@@ -68,20 +77,20 @@
                 selector.appendChild(opcion);
             });
 
+            if (camaras.length === 0) {
+                selector.innerHTML =
+                    '<option>No se detectaron cámaras</option>';
+            }
+
         } catch (error) {
             console.error("Error al detectar cámaras:", error);
+
+            selector.innerHTML =
+                '<option>Error al acceder a las cámaras</option>';
         }
     }
 
-    document.querySelector("a-scene").addEventListener(
-        "camera-init",
-        cargarCamaras
-    );
-
-    navigator.mediaDevices.addEventListener(
-        "devicechange",
-        cargarCamaras
-    );
+    cargarCamaras();
 </script>
 
 </body>
