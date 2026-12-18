@@ -18,48 +18,48 @@
                 this.rotacionX = 0;
                 this.rotacionY = 0;
                 this.arrastrando = false;
-            
+
                 document.body.style.touchAction = 'none';
-            
+
                 this.iniciarGiro = (e) => {
                     if (e.touches.length !== 1) return;
-                
+
                     this.inicioX = e.touches[0].clientX;
                     this.inicioY = e.touches[0].clientY;
                     this.arrastrando = true;
                 };
-            
+
                 this.moverGiro = (e) => {
                     if (!this.arrastrando || e.touches.length !== 1) return;
-                
+
                     e.preventDefault();
-                
+
                     const diferenciaX = e.touches[0].clientX - this.inicioX;
                     const diferenciaY = e.touches[0].clientY - this.inicioY;
-                
+
                     this.rotacionY += diferenciaX * 0.8;
                     this.rotacionX += diferenciaY * 0.8;
-                
+
                     this.el.setAttribute('rotation', {
                         x: this.rotacionX,
                         y: this.rotacionY,
                         z: 0
                     });
-                
+
                     this.inicioX = e.touches[0].clientX;
                     this.inicioY = e.touches[0].clientY;
                 };
-            
+
                 this.terminarGiro = () => {
                     this.arrastrando = false;
                 };
-            
+
                 document.addEventListener('touchstart', this.iniciarGiro, { passive: true });
                 document.addEventListener('touchmove', this.moverGiro, { passive: false });
                 document.addEventListener('touchend', this.terminarGiro);
                 document.addEventListener('touchcancel', this.terminarGiro);
             },
-        
+
             remove: function () {
                 document.removeEventListener('touchstart', this.iniciarGiro);
                 document.removeEventListener('touchmove', this.moverGiro);
@@ -74,26 +74,24 @@
 
 <body style="margin: 0; overflow: hidden;">
 
+
 <a-scene
     embedded
     arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; debugUIEnabled: false;"
     renderer="antialias: true;">
 
-    <a-marker preset="hiro">
-
+    <a-entity camera>
         <a-cylinder giro-tactil
             radius="0.7"
             height="1.4"
             segments-radial="3"
             material="color: yellow; side: double"
-            position="0 0.7 0">
+            position="0 0 -3">
         </a-cylinder>
-
-    </a-marker>
-
-    <a-entity camera></a-entity>
+    </a-entity>
 
 </a-scene>
+
 
 </body>
 </html>
