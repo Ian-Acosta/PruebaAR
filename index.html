@@ -87,21 +87,8 @@
     <script>
         const obtenerCamaraOriginal =
             navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-
+        
         navigator.mediaDevices.getUserMedia = function (opciones) {
-
-            if (opciones && opciones.video && typeof opciones.video === 'object') {
-                opciones = {
-                    ...opciones,
-                    video: {
-                        ...opciones.video,
-                        width: { exact: 720 },
-                        height: { exact: 1280 },
-                        facingMode: { ideal: 'environment' }
-                    }
-                };
-            }
-
             return obtenerCamaraOriginal(opciones);
         };
     </script>
