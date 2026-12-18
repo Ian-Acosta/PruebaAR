@@ -99,7 +99,7 @@
 
 <a-scene
     embedded
-    arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; sourceWidth: 720; sourceHeight: 1280; displayWidth: 720; displayHeight: 1280; debugUIEnabled: false;"
+    arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; debugUIEnabled: false;"
     renderer="antialias: true;">
 
     <a-marker preset="hiro">
@@ -118,6 +118,38 @@
 
 </a-scene>
 
+<script>
+    const diagnostico = document.createElement('div');
+
+    diagnostico.style.cssText = `
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 99999;
+        background: black;
+        color: lime;
+        padding: 10px;
+        font: 13px monospace;
+        white-space: pre-line;
+    `;
+
+    diagnostico.textContent = 'Esperando cámara...';
+    document.body.appendChild(diagnostico);
+
+    const revisarCamara = setInterval(() => {
+        const video = document.querySelector('#arjs-video');
+
+        if (!video || !video.videoWidth || !video.videoHeight) {
+            return;
+        }
+
+        diagnostico.textContent =
+            'VIDEO REAL: ' + video.videoWidth + ' x ' + video.videoHeight +
+            '\nVIDEO MOSTRADO: ' + video.clientWidth + ' x ' + video.clientHeight +
+            '\nPANTALLA: ' + window.innerWidth + ' x ' + window.innerHeight +
+            '\nOBJECT-FIT: ' + getComputedStyle(video).objectFit;
+    }, 500);
+</script>
 
 <!--
 <a-scene
