@@ -63,8 +63,11 @@
 
             const camaras = dispositivos.filter(
                 dispositivo => dispositivo.kind === "videoinput"
+            
             );
 
+            alert("Cámaras detectadas: " + camaras.length);
+            
             selector.innerHTML = "";
 
             camaras.forEach((camara, indice) => {
