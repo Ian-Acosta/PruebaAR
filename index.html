@@ -12,6 +12,18 @@
 
 <body style="margin: 0; overflow: hidden;">
 
+<div style="
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    background: white;
+    padding: 10px;
+">
+    <label for="camaras">Seleccionar cámara:</label>
+    <select id="camaras"></select>
+</div>
+
 <a-scene
     embedded
     arjs="sourceType: webcam; facingMode: environment; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; debugUIEnabled: false;"
