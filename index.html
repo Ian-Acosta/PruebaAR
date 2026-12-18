@@ -9,6 +9,7 @@
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
 
+    
     <script>
         AFRAME.registerComponent('giro-tactil', {
             init: function () {
@@ -20,19 +21,21 @@
             
                 document.body.style.touchAction = 'none';
             
-                window.addEventListener('pointerdown', (e) => {
-                    this.inicioX = e.clientX;
-                    this.inicioY = e.clientY;
+                this.iniciarGiro = (e) => {
+                    if (e.touches.length !== 1) return;
+                
+                    this.inicioX = e.touches[0].clientX;
+                    this.inicioY = e.touches[0].clientY;
                     this.arrastrando = true;
-                });
+                };
             
-                window.addEventListener('pointermove', (e) => {
-                    if (!this.arrastrando) return;
+                this.moverGiro = (e) => {
+                    if (!this.arrastrando || e.touches.length !== 1) return;
                 
                     e.preventDefault();
                 
-                    const diferenciaX = e.clientX - this.inicioX;
-                    const diferenciaY = e.clientY - this.inicioY;
+                    const diferenciaX = e.touches[0].clientX - this.inicioX;
+                    const diferenciaY = e.touches[0].clientY - this.inicioY;
                 
                     this.rotacionY += diferenciaX * 0.8;
                     this.rotacionX += diferenciaY * 0.8;
@@ -43,20 +46,29 @@
                         z: 0
                     });
                 
-                    this.inicioX = e.clientX;
-                    this.inicioY = e.clientY;
-                }, { passive: false });
+                    this.inicioX = e.touches[0].clientX;
+                    this.inicioY = e.touches[0].clientY;
+                };
             
-                window.addEventListener('pointerup', () => {
+                this.terminarGiro = () => {
                     this.arrastrando = false;
-                });
+                };
             
-                window.addEventListener('pointercancel', () => {
-                    this.arrastrando = false;
-                });
+                document.addEventListener('touchstart', this.iniciarGiro, { passive: true });
+                document.addEventListener('touchmove', this.moverGiro, { passive: false });
+                document.addEventListener('touchend', this.terminarGiro);
+                document.addEventListener('touchcancel', this.terminarGiro);
+            },
+        
+            remove: function () {
+                document.removeEventListener('touchstart', this.iniciarGiro);
+                document.removeEventListener('touchmove', this.moverGiro);
+                document.removeEventListener('touchend', this.terminarGiro);
+                document.removeEventListener('touchcancel', this.terminarGiro);
             }
         });
     </script>
+
 
 </head>
 
