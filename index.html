@@ -69,29 +69,47 @@
         });
     </script>
 
+    <script>
+        AFRAME.registerComponent('control-prisma', {
+            init: function () {
+                this.el.addEventListener('markerFound', () => {
+                    const prisma = this.el.sceneEl.querySelector('#prisma');
+                    if (prisma) prisma.setAttribute('visible', true);
+                });
+
+                this.el.addEventListener('markerLost', () => {
+                    const prisma = this.el.sceneEl.querySelector('#prisma');
+                    if (prisma) prisma.setAttribute('visible', false);
+                });
+            }
+        });
+    </script>
 
 </head>
 
 <body style="margin: 0; overflow: hidden;">
-
 
 <a-scene
     embedded
     arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; debugUIEnabled: false;"
     renderer="antialias: true;">
 
+    <a-marker preset="hiro" control-prisma>
+    </a-marker>
+
     <a-entity camera>
-        <a-cylinder giro-tactil
+        <a-cylinder id="prisma"
+            giro-tactil
             radius="0.7"
             height="1.4"
             segments-radial="3"
             material="color: yellow; side: double"
-            position="0 0 -3">
+            position="0 0 -3"
+            visible="false">
         </a-cylinder>
     </a-entity>
 
 </a-scene>
-
 
 </body>
 </html>
