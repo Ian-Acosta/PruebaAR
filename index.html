@@ -17,33 +17,41 @@
                 this.rotacionX = 0;
                 this.rotacionY = 0;
                 this.arrastrando = false;
-
-                this.el.sceneEl.addEventListener('touchstart', (e) => {
-                    this.inicioX = e.touches[0].clientX;
-                    this.inicioY = e.touches[0].clientY;
+            
+                document.body.style.touchAction = 'none';
+            
+                window.addEventListener('pointerdown', (e) => {
+                    this.inicioX = e.clientX;
+                    this.inicioY = e.clientY;
                     this.arrastrando = true;
                 });
-
-                this.el.sceneEl.addEventListener('touchmove', (e) => {
+            
+                window.addEventListener('pointermove', (e) => {
                     if (!this.arrastrando) return;
-
-                    const x = e.touches[0].clientX;
-                    const y = e.touches[0].clientY;
-
-                    this.rotacionY += (x - this.inicioX) * 0.8;
-                    this.rotacionX += (y - this.inicioY) * 0.8;
-
+                
+                    e.preventDefault();
+                
+                    const diferenciaX = e.clientX - this.inicioX;
+                    const diferenciaY = e.clientY - this.inicioY;
+                
+                    this.rotacionY += diferenciaX * 0.8;
+                    this.rotacionX += diferenciaY * 0.8;
+                
                     this.el.setAttribute('rotation', {
                         x: this.rotacionX,
                         y: this.rotacionY,
                         z: 0
                     });
-
-                    this.inicioX = x;
-                    this.inicioY = y;
+                
+                    this.inicioX = e.clientX;
+                    this.inicioY = e.clientY;
+                }, { passive: false });
+            
+                window.addEventListener('pointerup', () => {
+                    this.arrastrando = false;
                 });
-
-                this.el.sceneEl.addEventListener('touchend', () => {
+            
+                window.addEventListener('pointercancel', () => {
                     this.arrastrando = false;
                 });
             }
