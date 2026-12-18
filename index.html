@@ -90,31 +90,28 @@
 <body style="margin: 0; overflow: hidden;">
 
 
+
 <a-scene
     embedded
-    vr-mode-ui="enabled: false"
-    arjs="sourceType: webcam; facingMode: environment; debugUIEnabled: false;"
+    arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; debugUIEnabled: false;"
     renderer="antialias: true;">
 
-    <a-marker
-        preset="hiro"
-        emitevents="true"
-        control-prisma>
-    </a-marker>
+    <a-marker preset="hiro">
 
-    <a-entity camera>
-        <a-cylinder id="prisma"
-            giro-tactil
+        <a-cylinder giro-tactil
             radius="0.7"
             height="1.4"
             segments-radial="3"
             material="color: yellow; side: double"
-            position="0 0 -3"
-            visible="false">
+            position="0 0.7 0">
         </a-cylinder>
-    </a-entity>
+
+    </a-marker>
+
+    <a-entity camera></a-entity>
 
 </a-scene>
+
 
 <!--
 <a-scene
