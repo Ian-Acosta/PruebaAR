@@ -89,6 +89,24 @@
 
 <body style="margin: 0; overflow: hidden;">
 
+
+<a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    arjs="sourceType: webcam; facingMode: environment; debugUIEnabled: false;"
+    renderer="antialias: true;">
+
+    <a-marker
+        preset="hiro"
+        emitevents="true"
+        control-prisma>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+
+</a-scene>
+
+<!--
 <a-scene
     embedded
     arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; debugUIEnabled: false;"
@@ -110,6 +128,6 @@
     </a-entity>
 
 </a-scene>
-
+-->
 </body>
 </html>
