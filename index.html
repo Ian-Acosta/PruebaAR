@@ -79,38 +79,6 @@
         }
     }
 
-    async function cambiarCamara() {
-        try {
-            if (flujoActual) {
-                flujoActual.getTracks().forEach(track => track.stop());
-            }
-
-            const video = document.getElementById("arjs-video");
-
-            if (video && video.srcObject) {
-                video.srcObject.getTracks().forEach(track => track.stop());
-            }
-
-            flujoActual = await navigator.mediaDevices.getUserMedia({
-                video: {
-                    deviceId: {
-                        exact: selector.value
-                    }
-                }
-            });
-
-            if (video) {
-                video.srcObject = flujoActual;
-                await video.play();
-            }
-
-        } catch (error) {
-            alert("No se pudo cambiar la cámara: " + error.message);
-        }
-    }
-
-    selector.addEventListener("change", cambiarCamara);
-
     cargarCamaras();
 </script>
 
