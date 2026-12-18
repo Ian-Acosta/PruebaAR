@@ -102,7 +102,17 @@
         control-prisma>
     </a-marker>
 
-    <a-entity camera></a-entity>
+    <a-entity camera>
+        <a-cylinder id="prisma"
+            giro-tactil
+            radius="0.7"
+            height="1.4"
+            segments-radial="3"
+            material="color: yellow; side: double"
+            position="0 0 -3"
+            visible="false">
+        </a-cylinder>
+    </a-entity>
 
 </a-scene>
 
