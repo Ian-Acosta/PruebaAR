@@ -12,18 +12,6 @@
 
 <body style="margin: 0; overflow: hidden;">
 
-<div style="
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    z-index: 9999;
-    background: white;
-    padding: 10px;
-">
-    <label for="camaras">Seleccionar cámara:</label>
-    <select id="camaras"></select>
-</div>
-
 <a-scene
     embedded
     arjs="sourceType: webcam; facingMode: environment; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; debugUIEnabled: false;"
@@ -43,44 +31,6 @@
     <a-entity camera></a-entity>
 
 </a-scene>
-
-<script>
-    const selector = document.getElementById("camaras");
-    let flujoActual = null;
-
-    async function cargarCamaras() {
-        try {
-            const permiso = await navigator.mediaDevices.getUserMedia({
-                video: true
-            });
-
-            permiso.getTracks().forEach(track => track.stop());
-
-            const dispositivos =
-                await navigator.mediaDevices.enumerateDevices();
-
-            const camaras = dispositivos.filter(
-                dispositivo => dispositivo.kind === "videoinput"
-            );
-
-            selector.innerHTML = "";
-
-            camaras.forEach((camara, indice) => {
-                const opcion = document.createElement("option");
-                opcion.value = camara.deviceId;
-                opcion.textContent =
-                    camara.label || `Cámara ${indice + 1}`;
-
-                selector.appendChild(opcion);
-            });
-
-        } catch (error) {
-            alert("Error al detectar cámaras: " + error.message);
-        }
-    }
-
-    cargarCamaras();
-</script>
 
 </body>
 </html>
