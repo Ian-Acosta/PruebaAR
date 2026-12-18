@@ -136,18 +136,20 @@
     diagnostico.textContent = 'Esperando cámara...';
     document.body.appendChild(diagnostico);
 
-    const revisarCamara = setInterval(() => {
+    setInterval(() => {
         const video = document.querySelector('#arjs-video');
 
-        if (!video || !video.videoWidth || !video.videoHeight) {
-            return;
-        }
+        if (!video || !video.videoWidth) return;
+
+        const rect = video.getBoundingClientRect();
 
         diagnostico.textContent =
             'VIDEO REAL: ' + video.videoWidth + ' x ' + video.videoHeight +
-            '\nVIDEO MOSTRADO: ' + video.clientWidth + ' x ' + video.clientHeight +
-            '\nPANTALLA: ' + window.innerWidth + ' x ' + window.innerHeight +
-            '\nOBJECT-FIT: ' + getComputedStyle(video).objectFit;
+            '\nPOSICIÓN X: ' + rect.left +
+            '\nPOSICIÓN Y: ' + rect.top +
+            '\nANCHO: ' + rect.width +
+            '\nALTO: ' + rect.height +
+            '\nPANTALLA: ' + innerWidth + ' x ' + innerHeight;
     }, 500);
 </script>
 
