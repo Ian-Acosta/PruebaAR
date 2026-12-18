@@ -46,33 +46,27 @@
 
 <script>
     const selector = document.getElementById("camaras");
+    let flujoActual = null;
 
     async function cargarCamaras() {
         try {
-            // Solicitar permiso para acceder a la cámara
             const permiso = await navigator.mediaDevices.getUserMedia({
                 video: true
             });
 
-            // Detener la cámara temporal
             permiso.getTracks().forEach(track => track.stop());
 
-            // Obtener las cámaras disponibles
             const dispositivos =
                 await navigator.mediaDevices.enumerateDevices();
 
             const camaras = dispositivos.filter(
                 dispositivo => dispositivo.kind === "videoinput"
-            
             );
 
-            alert("Cámaras detectadas: " + camaras.length);
-            
             selector.innerHTML = "";
 
             camaras.forEach((camara, indice) => {
                 const opcion = document.createElement("option");
-
                 opcion.value = camara.deviceId;
                 opcion.textContent =
                     camara.label || `Cámara ${indice + 1}`;
@@ -80,18 +74,42 @@
                 selector.appendChild(opcion);
             });
 
-            if (camaras.length === 0) {
-                selector.innerHTML =
-                    '<option>No se detectaron cámaras</option>';
+        } catch (error) {
+            alert("Error al detectar cámaras: " + error.message);
+        }
+    }
+
+    async function cambiarCamara() {
+        try {
+            if (flujoActual) {
+                flujoActual.getTracks().forEach(track => track.stop());
+            }
+
+            const video = document.getElementById("arjs-video");
+
+            if (video && video.srcObject) {
+                video.srcObject.getTracks().forEach(track => track.stop());
+            }
+
+            flujoActual = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    deviceId: {
+                        exact: selector.value
+                    }
+                }
+            });
+
+            if (video) {
+                video.srcObject = flujoActual;
+                await video.play();
             }
 
         } catch (error) {
-            console.error("Error al detectar cámaras:", error);
-
-            selector.innerHTML =
-                '<option>Error al acceder a las cámaras</option>';
+            alert("No se pudo cambiar la cámara: " + error.message);
         }
     }
+
+    selector.addEventListener("change", cambiarCamara);
 
     cargarCamaras();
 </script>
