@@ -351,19 +351,22 @@
                 menuTemas.style.display = 'none';
 
                 let botonVolver = document.getElementById('boton-volver');
-                            
+
                 if (!botonVolver) {
                     botonVolver = document.createElement('button');
                     botonVolver.id = 'boton-volver';
                     botonVolver.textContent = 'Volver al menú';
                 
                     botonVolver.style.cssText = `
-                        position: fixed;
-                        bottom: 20px;
-                        left: 50%;
+                        position: fixed !important;
+                        bottom: 30px !important;
+                        left: 50% !important;
                         transform: translateX(-50%);
-                        z-index: 100000;
-                        padding: 12px 20px;
+                        z-index: 2147483647 !important;
+                        display: block;
+                        visibility: visible;
+                        opacity: 1;
+                        padding: 14px 22px;
                         border: none;
                         border-radius: 10px;
                         background: #183b5b;
@@ -384,9 +387,9 @@
                         estado.textContent = 'Selecciona un tema';
                     });
                 }
-                
+
                 botonVolver.style.display = 'block';
-                
+
                 estado.textContent = 'Tema seleccionado: ' + boton.textContent +
                     '. Buscando marcador...';
             });
