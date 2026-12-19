@@ -154,6 +154,8 @@
         if (!video || !video.videoWidth) return;
 
         const rect = video.getBoundingClientRect();
+        const lienzo = document.querySelector('a-scene canvas');
+        const rectLienzo = lienzo.getBoundingClientRect();
 
         diagnostico.textContent =
             'VIDEO REAL: ' + video.videoWidth + ' x ' + video.videoHeight +
@@ -166,7 +168,9 @@
             '\nDPR: ' + devicePixelRatio +
             '\nESTILO VIDEO: ' + video.style.width + ' / ' + video.style.height +
             '\nVENTANA VISUAL: ' + (visualViewport ? visualViewport.width + ' x ' + visualViewport.height : 'No disponible') +
-            '\nESCALA VISUAL: ' + (visualViewport ? visualViewport.scale : 'No disponible');
+            '\nESCALA VISUAL: ' + (visualViewport ? visualViewport.scale : 'No disponible') +
+            '\nLIENZO: ' + rectLienzo.width + ' x ' + rectLienzo.height +
+            '\nPOSICIÓN LIENZO: ' + rectLienzo.left + ' / ' + rectLienzo.top;
     }, 500);
 </script>
 
