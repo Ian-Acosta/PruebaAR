@@ -623,10 +623,12 @@
             </a-entity>
 
 
-            <!-- Modelo de Semejanza de TriAngulos -->
+            <!-- Modelo de Semejanza de Triangulos -->
             <a-entity id="modelo-semejanza" giro-tactil visible="false">
             
-                <!-- TriAngulo pequeño -->
+                <!-- Triangulo pequeño: lados 3, 4 y 5 -->
+            
+                <!-- Base -->
                 <a-box
                     width="0.8"
                     height="0.04"
@@ -635,6 +637,7 @@
                     color="#2196F3">
                 </a-box>
             
+                <!-- Lado vertical -->
                 <a-box
                     width="0.04"
                     height="0.6"
@@ -643,6 +646,7 @@
                     color="#4CAF50">
                 </a-box>
             
+                <!-- Hipotenusa -->
                 <a-cylinder
                     radius="0.02"
                     height="1"
@@ -651,7 +655,9 @@
                     color="#FFC107">
                 </a-cylinder>
             
-                <!-- TriAngulo grande -->
+                <!-- Triangulo grande: lados 6, 8 y 10 -->
+            
+                <!-- Base -->
                 <a-box
                     width="1.2"
                     height="0.04"
@@ -660,6 +666,7 @@
                     color="#2196F3">
                 </a-box>
             
+                <!-- Lado vertical -->
                 <a-box
                     width="0.04"
                     height="0.9"
@@ -668,6 +675,7 @@
                     color="#4CAF50">
                 </a-box>
             
+                <!-- Hipotenusa -->
                 <a-cylinder
                     radius="0.02"
                     height="1.5"
@@ -682,9 +690,11 @@
             
                 <a-text value="3" position="-0.7 0.1 0.05" color="white" width="1"></a-text>
                 <a-text value="4" position="-0.2 0.3 0.05" color="white" width="1"></a-text>
+                <a-text value="5" position="-0.5 0.5 0.05" color="white" width="1"></a-text>
             
                 <a-text value="6" position="0.6 0.1 0.05" color="white" width="1"></a-text>
                 <a-text value="8" position="1.25 0.4 0.05" color="white" width="1"></a-text>
+                <a-text value="10" position="0.85 0.8 0.05" color="white" width="1"></a-text>
             
                 <!-- Panel de formulas -->
                 <a-entity position="0 2.1 0">
@@ -709,7 +719,7 @@
                         scale="0.85 0.85 0.85">
                 
                         <a-text
-                            value="Angulos correspondientes iguales&#10;&#10;Lados proporcionales:&#10;3 / 6 = 4 / 8 = 1 / 2&#10;&#10;Razon de semejanza = 2"
+                            value="Angulos correspondientes iguales&#10;&#10;Lados proporcionales:&#10;3 / 6 = 4 / 8 = 5 / 10&#10;&#10;Razon de semejanza = 2"
                             color="white"
                             width="3.2">
                         </a-text>
@@ -719,6 +729,7 @@
                 </a-entity>
             
             </a-entity>
+
 
         </a-marker>
 
