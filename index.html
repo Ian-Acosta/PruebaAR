@@ -164,5 +164,30 @@
 
         <a-entity camera></a-entity>
     </a-scene>
+
+    <script>
+      (function protegerVideoMovil() {
+        const revisar = () => {
+          const video = document.querySelector('#arjs-video');
+          if (!video) return;
+          video.setAttribute('playsinline', '');
+          video.setAttribute('webkit-playsinline', '');
+          video.muted = true;
+          if (video.paused && video.readyState >= 2) {
+            video.play().catch(() => {});
+          }
+        };
+    
+        const obs = new MutationObserver(revisar);
+        obs.observe(document.body, { childList: true, subtree: true });
+    
+        setInterval(revisar, 1000);
+        window.addEventListener('resize', revisar);
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', revisar);
+        }
+      })();
+    </script>
+
 </body>
 </html>
