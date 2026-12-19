@@ -214,125 +214,101 @@
                 </a-cylinder>
             </a-entity>
         
-            <!-- Triángulo de razones trigonométricas -->
-            <a-entity id="modelo-razones" giro-tactil visible="false">
-                <!-- Panel de razones trigonométricas -->
-                <a-entity position="0 1.65 0">
+           <a-entity id="modelo-razones" giro-tactil visible="false">
+
+                <!-- Cateto adyacente: base horizontal -->
+                <a-box
+                    width="1.6"
+                    height="0.05"
+                    depth="0.05"
+                    position="0 0 0"
+                    color="#2196F3">
+                </a-box>
+            
+                <!-- Cateto opuesto: lado vertical -->
+                <a-box
+                    width="0.05"
+                    height="1.2"
+                    depth="0.05"
+                    position="0.8 0.6 0"
+                    color="#4CAF50">
+                </a-box>
+            
+                <!-- Hipotenusa: lado diagonal -->
+                <a-cylinder
+                    radius="0.025"
+                    height="2"
+                    position="0 0.6 0"
+                    rotation="0 0 -53.13"
+                    color="#FFC107">
+                </a-cylinder>
+            
+                <!-- Vértices -->
+                <a-sphere position="-0.8 0 0" radius="0.06" color="white"></a-sphere>
+                <a-sphere position="0.8 0 0" radius="0.06" color="white"></a-sphere>
+                <a-sphere position="0.8 1.2 0" radius="0.06" color="white"></a-sphere>
+            
+                <!-- Etiquetas -->
+                <a-text
+                    value="Cateto adyacente"
+                    position="0 -0.2 0.05"
+                    align="center"
+                    color="white"
+                    width="3">
+                </a-text>
+            
+                <a-text
+                    value="Cateto opuesto"
+                    position="0.95 0.6 0.05"
+                    align="left"
+                    color="white"
+                    width="2.5">
+                </a-text>
+            
+                <a-text
+                    value="Hipotenusa"
+                    position="-0.1 0.85 0.05"
+                    rotation="0 0 -37"
+                    align="center"
+                    color="white"
+                    width="2">
+                </a-text>
+            
+                <!-- Ángulo A -->
+                <a-text
+                    value="A"
+                    position="-0.65 0.12 0.05"
+                    color="red"
+                    width="1">
+                </a-text>
+            
+                <!-- Panel de fórmulas -->
+                <a-entity position="0 1.8 0">
+                
                     <a-plane
                         width="2.8"
-                        height="1.15"
+                        height="1.4"
                         color="#183b5b"
                         material="side: double">
                     </a-plane>
                 
                     <a-text
                         value="RAZONES TRIGONOMÉTRICAS"
-                        position="0 0.42 0.02"
+                        position="0 0.52 0.02"
                         align="center"
                         color="white"
                         width="3.5">
                     </a-text>
                 
                     <a-text
-                        value="sen(A) = opuesto / hipotenusa"
-                        position="-1.25 0.15 0.02"
+                        value="sen(A) = opuesto / hipotenusa&#10;cos(A) = adyacente / hipotenusa&#10;tan(A) = opuesto / adyacente&#10;csc(A) = hipotenusa / opuesto&#10;sec(A) = hipotenusa / adyacente&#10;cot(A) = adyacente / opuesto"
+                        position="-1.25 0.25 0.02"
                         color="white"
-                        width="3.2">
+                        width="3.2"
+                        line-height="50">
                     </a-text>
                 
-                    <a-text
-                        value="cos(A) = adyacente / hipotenusa"
-                        position="-1.25 -0.05 0.02"
-                        color="white"
-                        width="3.2">
-                    </a-text>
-                
-                    <a-text
-                        value="tan(A) = opuesto / adyacente"
-                        position="-1.25 -0.25 0.02"
-                        color="white"
-                        width="3.2">
-                    </a-text>
-                
-                    <a-text
-                        value="csc(A) = hipotenusa / opuesto"
-                        position="-1.25 -0.45 0.02"
-                        color="white"
-                        width="3.2">
-                    </a-text>
-                
-                    <a-text
-                        value="sec(A) = hipotenusa / adyacente"
-                        position="-1.25 -0.65 0.02"
-                        color="white"
-                        width="3.2">
-                    </a-text>
                 </a-entity>
-
-                <!-- Cateto adyacente -->
-                <a-cylinder
-                    radius="0.025"
-                    height="1.6"
-                    position="0 0.05 0"
-                    rotation="0 0 90"
-                    material="color: #2196F3">
-                </a-cylinder>
-            
-                <!-- Cateto opuesto -->
-                <a-cylinder
-                    radius="0.025"
-                    height="1.2"
-                    position="0.8 0.65 0"
-                    material="color: #4CAF50">
-                </a-cylinder>
-            
-                <!-- Hipotenusa -->
-                <a-cylinder
-                    radius="0.025"
-                    height="2"
-                    position="0 0.6 0"
-                    rotation="0 0 53.13"
-                    material="color: #FFC107">
-                </a-cylinder>
-            
-                <!-- Vértices -->
-                <a-sphere position="-0.8 0.05 0" radius="0.06" color="white"></a-sphere>
-                <a-sphere position="0.8 0.05 0" radius="0.06" color="white"></a-sphere>
-                <a-sphere position="0.8 1.25 0" radius="0.06" color="white"></a-sphere>
-            
-                <!-- Nombres de los lados -->
-                <a-text
-                    value="Cateto adyacente"
-                    position="-0.8 -0.15 0.05"
-                    color="white"
-                    align="center"
-                    width="2.5">
-                </a-text>
-            
-                <a-text
-                    value="Cateto opuesto"
-                    position="1 0.65 0.05"
-                    color="white"
-                    align="left"
-                    width="2.5">
-                </a-text>
-            
-                <a-text
-                    value="Hipotenusa"
-                    position="-0.1 0.9 0.05"
-                    rotation="0 0 37"
-                    color="white"
-                    align="center"
-                    width="2">
-                </a-text>
-            
-                <!-- Ángulo de referencia -->
-                <a-text
-                    value="A"
-                    position="-0.65 0.2 0.05"
-                    color="red"
-                    width="1">
-                </a-text>
             
             </a-entity>
 
