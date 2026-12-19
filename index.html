@@ -156,6 +156,7 @@
         const rect = video.getBoundingClientRect();
         const lienzo = document.querySelector('a-scene canvas');
         const rectLienzo = lienzo.getBoundingClientRect();
+        const estiloLienzo = getComputedStyle(lienzo);
 
         diagnostico.textContent =
             'VIDEO REAL: ' + video.videoWidth + ' x ' + video.videoHeight +
@@ -170,7 +171,9 @@
             '\nVENTANA VISUAL: ' + (visualViewport ? visualViewport.width + ' x ' + visualViewport.height : 'No disponible') +
             '\nESCALA VISUAL: ' + (visualViewport ? visualViewport.scale : 'No disponible') +
             '\nLIENZO: ' + rectLienzo.width + ' x ' + rectLienzo.height +
-            '\nPOSICIÓN LIENZO: ' + rectLienzo.left + ' / ' + rectLienzo.top;
+            '\nPOSICIÓN LIENZO: ' + rectLienzo.left + ' / ' + rectLienzo.top +
+            '\nESTILO LIENZO: ' + estiloLienzo.width + ' / ' + estiloLienzo.height +
+            '\nTRANSFORM LIENZO: ' + estiloLienzo.transform;
     }, 500);
 </script>
 
