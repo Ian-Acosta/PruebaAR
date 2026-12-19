@@ -47,7 +47,7 @@
                     this.arrastrando = false;
                 };
 
-                // Táctil
+                // TActil
                 this.onTouchStart = (e) => {
                     if (e.touches.length === 1) iniciar(e.touches[0].clientX, e.touches[0].clientY);
                 };
@@ -57,7 +57,7 @@
                     mover(e.touches[0].clientX, e.touches[0].clientY);
                 };
 
-                // Escritorio (ratón)
+                // Escritorio (raton)
                 this.onMouseDown = (e) => {
                     if (e.button === 0) iniciar(e.clientX, e.clientY);
                 };
@@ -188,12 +188,12 @@
         <h2>Realidad Aumentada</h2>
         <p>Selecciona un tema de trigonometría:</p>
 
-        <button data-tema="razones">Razones trigonométricas</button>
+        <button data-tema="razones">Razones trigonometricas</button>
         <button data-tema="senos">Ley de los Senos</button>
         <button data-tema="cosenos">Ley de los Cosenos</button>
-        <button data-tema="heron">Fórmula de Herón</button>
-        <button data-tema="pitagoras">Teorema de Pitágoras</button>
-        <button data-tema="semejanza">Semejanza de triángulos</button>
+        <button data-tema="heron">Formula de Heron</button>
+        <button data-tema="pitagoras">Teorema de PitAgoras</button>
+        <button data-tema="semejanza">Semejanza de triAngulos</button>
     </div>
 
     <a-scene
@@ -243,7 +243,7 @@
                     color="#FFC107">
                 </a-cylinder>
             
-                <!-- Vértices -->
+                <!-- Vertices -->
                 <a-sphere position="-0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.8 1.2 0" radius="0.06" color="white"></a-sphere>
@@ -274,7 +274,7 @@
                     width="2">
                 </a-text>
             
-                <!-- Ángulo A -->
+                <!-- Angulo A -->
                 <a-text
                     value="A"
                     position="-0.65 0.12 0.05"
@@ -282,7 +282,7 @@
                     width="1">
                 </a-text>
             
-                <!-- Panel de fórmulas -->
+                <!-- Panel de formulas -->
                 <a-entity position="0 1.8 0">
                 
                     <a-plane
@@ -293,7 +293,7 @@
                     </a-plane>
                 
                     <a-text
-                        value="RAZONES TRIGONOMÉTRICAS"
+                        value="RAZONES TRIGONOMETRICAS"
                         position="0 0.52 0.02"
                         align="center"
                         color="white"
@@ -320,7 +320,7 @@
             <!-- Modelo de la Ley de los Senos -->
             <a-entity id="modelo-senos" giro-tactil visible="false">
             
-                <!-- Triángulo -->
+                <!-- TriAngulo -->
                 <a-box
                     width="1.6"
                     height="0.05"
@@ -347,7 +347,7 @@
                     color="#FFC107">
                 </a-box>
             
-                <!-- Vértices -->
+                <!-- Vertices -->
                 <a-sphere position="-0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.3 1.2 0" radius="0.06" color="white"></a-sphere>
@@ -361,7 +361,7 @@
                 <a-text value="b" position="-0.4 0.7 0.05" color="white" width="1"></a-text>
                 <a-text value="c" position="0 -0.2 0.05" color="white" width="1"></a-text>
             
-                <!-- Panel de fórmulas -->
+                <!-- Panel de formulas -->
                 <a-entity position="0 2.1 0">
                 
                     <a-plane
@@ -399,7 +399,7 @@
             <!-- Modelo de la Ley de los Cosenos -->
             <a-entity id="modelo-cosenos" giro-tactil visible="false">
             
-                <!-- Triángulo -->
+                <!-- TriAngulo -->
                 <a-box
                     width="1.6"
                     height="0.05"
@@ -426,7 +426,7 @@
                     color="#FFC107">
                 </a-box>
             
-                <!-- Vértices -->
+                <!-- Vertices -->
                 <a-sphere position="-0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.3 1.2 0" radius="0.06" color="white"></a-sphere>
@@ -440,7 +440,7 @@
                 <a-text value="b" position="-0.4 0.7 0.05" color="white" width="1"></a-text>
                 <a-text value="c" position="0 -0.2 0.05" color="white" width="1"></a-text>
             
-                <!-- Panel de fórmulas -->
+                <!-- Panel de formulas -->
                 <a-entity position="0 2.1 0">
                 
                     <a-plane
@@ -475,10 +475,10 @@
             </a-entity>
 
 
-            <!-- Modelo de la Fórmula de Herón -->
+            <!-- Modelo de la Formula de Heron -->
             <a-entity id="modelo-heron" giro-tactil visible="false">
             
-                <!-- Triángulo -->
+                <!-- TriAngulo -->
                 <a-cylinder
                     radius="0.025"
                     height="1.6"
@@ -503,7 +503,7 @@
                     color="#FFC107">
                 </a-cylinder>
             
-                <!-- Vértices -->
+                <!-- Vertices -->
                 <a-sphere position="-0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.3 1.2 0" radius="0.06" color="white"></a-sphere>
@@ -513,7 +513,7 @@
                 <a-text value="b = 4" position="-0.5 0.7 0.05" color="white" width="2"></a-text>
                 <a-text value="c = 5" position="0 -0.2 0.05" color="white" width="2"></a-text>
             
-                <!-- Panel de fórmulas -->
+                <!-- Panel de formulas -->
                 <a-entity position="0 2.1 0">
                 
                     <a-plane
@@ -524,7 +524,7 @@
                     </a-plane>
                 
                     <a-text
-                        value="FÓRMULA DE HERÓN"
+                        value="FoRMULA DE HERoN"
                         position="0 0.52 0.02"
                         align="center"
                         color="white"
@@ -533,10 +533,10 @@
                 
                     <a-entity
                         position="-1.15 0.05 0.03"
-                        scale="0.95 0.95 0.95">
+                        scale="0.85 0.85 0.85">
                 
                         <a-text
-                            value="s = (a + b + c) / 2&#10;&#10;Área = √[s(s-a)(s-b)(s-c)]&#10;&#10;Ejemplo: a=3, b=4, c=5&#10;s = 6  |  Área = 6"
+                            value="s = (a + b + c) / 2&#10;&#10;Area = √[s(s-a)(s-b)(s-c)]&#10;&#10;Ejemplo: a=3, b=4, c=5&#10;s = 6  |  Area = 6"
                             color="white"
                             width="3.2">
                         </a-text>
@@ -548,7 +548,7 @@
             </a-entity>
 
 
-            <!-- Modelo del Teorema de Pitágoras -->
+            <!-- Modelo del Teorema de PitAgoras -->
             <a-entity id="modelo-pitagoras" giro-tactil visible="false">
             
                 <!-- Cateto horizontal -->
@@ -578,7 +578,7 @@
                     color="#FFC107">
                 </a-cylinder>
             
-                <!-- Vértices -->
+                <!-- Vertices -->
                 <a-sphere position="-0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.8 0 0" radius="0.06" color="white"></a-sphere>
                 <a-sphere position="0.8 1.2 0" radius="0.06" color="white"></a-sphere>
@@ -588,7 +588,7 @@
                 <a-text value="4" position="0.95 0.6 0.05" color="white" width="2"></a-text>
                 <a-text value="5" position="-0.1 0.85 0.05" color="white" width="2"></a-text>
             
-                <!-- Panel de fórmulas -->
+                <!-- Panel de formulas -->
                 <a-entity position="0 2.1 0">
                 
                     <a-plane
@@ -599,7 +599,7 @@
                     </a-plane>
                 
                     <a-text
-                        value="TEOREMA DE PITÁGORAS"
+                        value="TEOREMA DE PITAGORAS"
                         position="0 0.52 0.02"
                         align="center"
                         color="white"
@@ -608,7 +608,7 @@
                 
                     <a-entity
                         position="-1.15 0.05 0.03"
-                        scale="0.95 0.95 0.95">
+                        scale="0.85 0.85 0.85">
                 
                         <a-text
                             value="a² + b² = c²&#10;&#10;3² + 4² = 5²&#10;&#10;9 + 16 = 25&#10;&#10;25 = 25"
@@ -623,10 +623,10 @@
             </a-entity>
 
 
-            <!-- Modelo de Semejanza de Triángulos -->
+            <!-- Modelo de Semejanza de TriAngulos -->
             <a-entity id="modelo-semejanza" giro-tactil visible="false">
             
-                <!-- Triángulo pequeño -->
+                <!-- TriAngulo pequeño -->
                 <a-box
                     width="0.8"
                     height="0.04"
@@ -651,7 +651,7 @@
                     color="#FFC107">
                 </a-cylinder>
             
-                <!-- Triángulo grande -->
+                <!-- TriAngulo grande -->
                 <a-box
                     width="1.2"
                     height="0.04"
@@ -686,7 +686,7 @@
                 <a-text value="6" position="0.6 0.1 0.05" color="white" width="1"></a-text>
                 <a-text value="8" position="1.25 0.4 0.05" color="white" width="1"></a-text>
             
-                <!-- Panel de fórmulas -->
+                <!-- Panel de formulas -->
                 <a-entity position="0 2.1 0">
                 
                     <a-plane
@@ -697,7 +697,7 @@
                     </a-plane>
                 
                     <a-text
-                        value="SEMEJANZA DE TRIÁNGULOS"
+                        value="SEMEJANZA DE TRIANGULOS"
                         position="0 0.52 0.02"
                         align="center"
                         color="white"
@@ -706,10 +706,10 @@
                 
                     <a-entity
                         position="-1.15 0.05 0.03"
-                        scale="0.95 0.95 0.95">
+                        scale="0.85 0.85 0.85">
                 
                         <a-text
-                            value="Ángulos correspondientes iguales&#10;&#10;Lados proporcionales:&#10;3 / 6 = 4 / 8 = 1 / 2&#10;&#10;Razón de semejanza = 2"
+                            value="Angulos correspondientes iguales&#10;&#10;Lados proporcionales:&#10;3 / 6 = 4 / 8 = 1 / 2&#10;&#10;Razon de semejanza = 2"
                             color="white"
                             width="3.2">
                         </a-text>
