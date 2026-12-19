@@ -1,172 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prueba de Realidad Aumentada</title>
-
-    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
-
-    <script>
-        AFRAME.registerComponent('giro-tactil', {
-            init: function () {
-                this.inicioX = 0;
-                this.inicioY = 0;
-                this.rotacionX = 0;
-                this.rotacionY = 0;
-                this.arrastrando = false;
-
-                document.body.style.touchAction = 'none';
-
-                const iniciar = (x, y) => {
-                    this.inicioX = x;
-                    this.inicioY = y;
-                    this.arrastrando = true;
-                };
-
-                const mover = (x, y) => {
-                    if (!this.arrastrando) return;
-                    const dx = x - this.inicioX;
-                    const dy = y - this.inicioY;
-
-                    this.rotacionY += dx * 0.8;
-                    this.rotacionX += dy * 0.8;
-
-                    this.el.setAttribute('rotation', {
-                        x: this.rotacionX,
-                        y: this.rotacionY,
-                        z: 0
-                    });
-
-                    this.inicioX = x;
-                    this.inicioY = y;
-                };
-
-                this.onEnd = () => {
-                    this.arrastrando = false;
-                };
-
-                // Táctil
-                this.onTouchStart = (e) => {
-                    if (e.touches.length === 1) iniciar(e.touches[0].clientX, e.touches[0].clientY);
-                };
-                this.onTouchMove = (e) => {
-                    if (!this.arrastrando || e.touches.length !== 1) return;
-                    e.preventDefault();
-                    mover(e.touches[0].clientX, e.touches[0].clientY);
-                };
-
-                // Escritorio (ratón)
-                this.onMouseDown = (e) => {
-                    if (e.button === 0) iniciar(e.clientX, e.clientY);
-                };
-                this.onMouseMove = (e) => mover(e.clientX, e.clientY);
-
-                document.addEventListener('touchstart', this.onTouchStart, { passive: true });
-                document.addEventListener('touchmove', this.onTouchMove, { passive: false });
-                document.addEventListener('touchend', this.onEnd);
-                document.addEventListener('touchcancel', this.onEnd);
-
-                document.addEventListener('mousedown', this.onMouseDown);
-                window.addEventListener('mousemove', this.onMouseMove);
-                window.addEventListener('mouseup', this.onEnd);
-            },
-
-            remove: function () {
-                document.removeEventListener('touchstart', this.onTouchStart);
-                document.removeEventListener('touchmove', this.onTouchMove);
-                document.removeEventListener('touchend', this.onEnd);
-                document.removeEventListener('touchcancel', this.onEnd);
-                document.removeEventListener('mousedown', this.onMouseDown);
-                window.removeEventListener('mousemove', this.onMouseMove);
-                window.removeEventListener('mouseup', this.onEnd);
-            }
-        });
-    </script>
-
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #000;
-        }
-
-        #arjs-video {
-            position: fixed !important;
-            inset: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            object-fit: cover !important;
-            margin: 0 !important;
-        }
-
-        a-scene {
-            position: fixed !important;
-            inset: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            margin: 0 !important;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Cámara</title>
+  <style>
+    html, body, video { margin: 0; width: 100%; height: 100%; background: #000; object-fit: cover; }
+  </style>
 </head>
-
 <body>
-    <a-scene
-        embedded
-        vr-mode-ui="enabled: false"
-        arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; debugUIEnabled: false;"
-        renderer="antialias: true; alpha: true;">
-
-        <a-marker preset="hiro">
-            <a-cylinder
-                id="prisma"
-                giro-tactil
-                radius="0.7"
-                height="1.4"
-                segments-radial="3"
-                material="color: yellow; side: double"
-                position="0 0.7 0">
-            </a-cylinder>
-        </a-marker>
-
-        <a-entity camera></a-entity>
-    </a-scene>
-
-    <script>
-        const diagnostico = document.createElement('div');
-        diagnostico.style.cssText = `
-            position: fixed;
-            top: 10px;
-            left: 10px;
-            z-index: 99999;
-            background: rgba(0,0,0,0.8);
-            color: lime;
-            padding: 10px;
-            font: 12px monospace;
-            white-space: pre-line;
-            pointer-events: none;
-        `;
-        diagnostico.textContent = 'Esperando cámara...';
-        document.body.appendChild(diagnostico);
-
-        setInterval(() => {
-            const video = document.querySelector('#arjs-video');
-            const lienzo = document.querySelector('a-scene canvas');
-            if (!video || !video.videoWidth || !lienzo) return;
-
-            const rect = video.getBoundingClientRect();
-            const rectLienzo = lienzo.getBoundingClientRect();
-
-            diagnostico.textContent =
-                `VIDEO REAL: ${video.videoWidth} x ${video.videoHeight}\n` +
-                `VIDEO RECT: ${rect.width.toFixed(0)} x ${rect.height.toFixed(0)} (${rect.left.toFixed(0)}, ${rect.top.toFixed(0)})\n` +
-                `LIENZO RECT: ${rectLienzo.width.toFixed(0)} x ${rectLienzo.height.toFixed(0)}\n` +
-                `PANTALLA: ${innerWidth} x ${innerHeight} | DPR: ${devicePixelRatio}`;
-        }, 500);
-    </script>
+  <video id="v" autoplay playsinline muted></video>
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+      .then(stream => {
+        const v = document.getElementById('v');
+        v.srcObject = stream;
+        stream.getVideoTracks()[0].addEventListener('ended', () => console.error('TRACK ENDED'));
+      })
+      .catch(err => console.error('ERROR CAMERA:', err));
+  </script>
 </body>
 </html>
