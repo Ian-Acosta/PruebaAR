@@ -216,7 +216,59 @@
         
             <!-- Triángulo de razones trigonométricas -->
             <a-entity id="modelo-razones" giro-tactil visible="false">
-            
+                <!-- Panel de razones trigonométricas -->
+                <a-entity position="0 1.65 0">
+                    <a-plane
+                        width="2.8"
+                        height="1.15"
+                        color="#183b5b"
+                        material="side: double">
+                    </a-plane>
+                
+                    <a-text
+                        value="RAZONES TRIGONOMÉTRICAS"
+                        position="0 0.42 0.02"
+                        align="center"
+                        color="white"
+                        width="3.5">
+                    </a-text>
+                
+                    <a-text
+                        value="sen(A) = opuesto / hipotenusa"
+                        position="-1.25 0.15 0.02"
+                        color="white"
+                        width="3.2">
+                    </a-text>
+                
+                    <a-text
+                        value="cos(A) = adyacente / hipotenusa"
+                        position="-1.25 -0.05 0.02"
+                        color="white"
+                        width="3.2">
+                    </a-text>
+                
+                    <a-text
+                        value="tan(A) = opuesto / adyacente"
+                        position="-1.25 -0.25 0.02"
+                        color="white"
+                        width="3.2">
+                    </a-text>
+                
+                    <a-text
+                        value="csc(A) = hipotenusa / opuesto"
+                        position="-1.25 -0.45 0.02"
+                        color="white"
+                        width="3.2">
+                    </a-text>
+                
+                    <a-text
+                        value="sec(A) = hipotenusa / adyacente"
+                        position="-1.25 -0.65 0.02"
+                        color="white"
+                        width="3.2">
+                    </a-text>
+                </a-entity>
+
                 <!-- Cateto adyacente -->
                 <a-cylinder
                     radius="0.025"
@@ -283,6 +335,13 @@
                 </a-text>
             
             </a-entity>
+
+            <a-text
+                value="cot(A) = adyacente / opuesto"
+                position="-1.25 1.0 0.05"
+                color="#FFD54F"
+                width="3.2">
+            </a-text>
         
         </a-marker>
 
