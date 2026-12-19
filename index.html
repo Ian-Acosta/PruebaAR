@@ -9,7 +9,6 @@
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
 
-    
     <script>
         AFRAME.registerComponent('giro-tactil', {
             init: function () {
@@ -21,24 +20,19 @@
 
                 document.body.style.touchAction = 'none';
 
-                this.iniciarGiro = (e) => {
-                    if (e.touches.length !== 1) return;
-
-                    this.inicioX = e.touches[0].clientX;
-                    this.inicioY = e.touches[0].clientY;
+                const iniciar = (x, y) => {
+                    this.inicioX = x;
+                    this.inicioY = y;
                     this.arrastrando = true;
                 };
 
-                this.moverGiro = (e) => {
-                    if (!this.arrastrando || e.touches.length !== 1) return;
+                const mover = (x, y) => {
+                    if (!this.arrastrando) return;
+                    const dx = x - this.inicioX;
+                    const dy = y - this.inicioY;
 
-                    e.preventDefault();
-
-                    const diferenciaX = e.touches[0].clientX - this.inicioX;
-                    const diferenciaY = e.touches[0].clientY - this.inicioY;
-
-                    this.rotacionY += diferenciaX * 0.8;
-                    this.rotacionX += diferenciaY * 0.8;
+                    this.rotacionY += dx * 0.8;
+                    this.rotacionX += dy * 0.8;
 
                     this.el.setAttribute('rotation', {
                         x: this.rotacionX,
@@ -46,174 +40,150 @@
                         z: 0
                     });
 
-                    this.inicioX = e.touches[0].clientX;
-                    this.inicioY = e.touches[0].clientY;
+                    this.inicioX = x;
+                    this.inicioY = y;
                 };
 
-                this.terminarGiro = () => {
+                const terminar = () => {
                     this.arrastrando = false;
                 };
 
-                document.addEventListener('touchstart', this.iniciarGiro, { passive: true });
-                document.addEventListener('touchmove', this.moverGiro, { passive: false });
-                document.addEventListener('touchend', this.terminarGiro);
-                document.addEventListener('touchcancel', this.terminarGiro);
+                // Táctil
+                this.onTouchStart = (e) => {
+                    if (e.touches.length === 1) iniciar(e.touches[0].clientX, e.touches[0].clientY);
+                };
+                this.onTouchMove = (e) => {
+                    if (!this.arrastrando || e.touches.length !== 1) return;
+                    e.preventDefault();
+                    mover(e.touches[0].clientX, e.touches[0].clientY);
+                };
+
+                // Escritorio (ratón)
+                this.onMouseDown = (e) => {
+                    if (e.button === 0) iniciar(e.clientX, e.clientY);
+                };
+                this.onMouseMove = (e) => mover(e.clientX, e.clientY);
+
+                document.addEventListener('touchstart', this.onTouchStart, { passive: true });
+                document.addEventListener('touchmove', this.onTouchMove, { passive: false });
+                document.addEventListener('touchend', terminar);
+                document.addEventListener('touchcancel', terminar);
+
+                document.addEventListener('mousedown', this.onMouseDown);
+                window.addEventListener('mousemove', this.onMouseMove);
+                window.addEventListener('mouseup', terminar);
             },
 
             remove: function () {
-                document.removeEventListener('touchstart', this.iniciarGiro);
-                document.removeEventListener('touchmove', this.moverGiro);
-                document.removeEventListener('touchend', this.terminarGiro);
-                document.removeEventListener('touchcancel', this.terminarGiro);
+                document.removeEventListener('touchstart', this.onTouchStart);
+                document.removeEventListener('touchmove', this.onTouchMove);
+                document.removeEventListener('touchend', terminar);
+                document.removeEventListener('touchcancel', terminar);
+                document.removeEventListener('mousedown', this.onMouseDown);
+                window.removeEventListener('mousemove', this.onMouseMove);
+                window.removeEventListener('mouseup', terminar);
             }
         });
-    </script>
-
-    <script>
-        AFRAME.registerComponent('control-prisma', {
-            init: function () {
-                this.el.addEventListener('markerFound', () => {
-                    const prisma = this.el.sceneEl.querySelector('#prisma');
-                    if (prisma) prisma.setAttribute('visible', true);
-                });
-
-                this.el.addEventListener('markerLost', () => {
-                    const prisma = this.el.sceneEl.querySelector('#prisma');
-                    if (prisma) prisma.setAttribute('visible', false);
-                });
-            }
-        });
-    </script>
-    <script>
-        const obtenerCamaraOriginal =
-            navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-
-        navigator.mediaDevices.getUserMedia = function (opciones) {
-            return obtenerCamaraOriginal(opciones);
-        };
     </script>
 
     <style>
-        
         html, body {
             margin: 0;
             padding: 0;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
+            background: #000;
         }
 
         #arjs-video {
             position: fixed !important;
+            inset: 0 !important;
             width: 100vw !important;
             height: 100vh !important;
-            left: 0 !important;
-            top: 0 !important;
-            object-fit: contain !important;
+            object-fit: cover !important;
+            transform: none !important;
+            margin: 0 !important;
         }
 
-        a-scene {
+        a-scene,
+        a-scene canvas {
             position: fixed !important;
             inset: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            transform: none !important;
+            margin: 0 !important;
         }
-
     </style>
 </head>
 
-<body style="margin: 0; overflow: hidden;">
+<body>
+    <a-scene
+        embedded
+        vr-mode-ui="enabled: false"
+        arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; sourceWidth: 1280; sourceHeight: 720; debugUIEnabled: false;"
+        renderer="antialias: true; alpha: true;">
 
+        <a-marker preset="hiro">
+            <a-cylinder
+                id="prisma"
+                giro-tactil
+                radius="0.7"
+                height="1.4"
+                segments-radial="3"
+                material="color: yellow; side: double"
+                position="0 0.7 0">
+            </a-cylinder>
+        </a-marker>
 
+        <a-entity camera></a-entity>
+    </a-scene>
 
-<a-scene
-    embedded
-    arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; debugUIEnabled: false;"
-    renderer="antialias: true;">
+    <script>
+        const diagnostico = document.createElement('div');
+        diagnostico.style.cssText = `
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 99999;
+            background: rgba(0,0,0,0.8);
+            color: lime;
+            padding: 10px;
+            font: 12px monospace;
+            white-space: pre-line;
+            pointer-events: none;
+        `;
+        diagnostico.textContent = 'Esperando cámara...';
+        document.body.appendChild(diagnostico);
 
-    <a-marker preset="hiro">
+        // Sincroniza el tamaño interno del canvas con el viewport sin deformar
+        function ajustarEscena() {
+            const scene = document.querySelector('a-scene');
+            if (!scene || !scene.renderer) return;
+            scene.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            scene.renderer.setSize(window.innerWidth, window.innerHeight, false);
+        }
 
-        <a-cylinder giro-tactil
-            radius="0.7"
-            height="1.4"
-            segments-radial="3"
-            material="color: yellow; side: double"
-            position="0 0.7 0">
-        </a-cylinder>
+        window.addEventListener('resize', ajustarEscena);
 
-    </a-marker>
+        setInterval(() => {
+            const video = document.querySelector('#arjs-video');
+            const lienzo = document.querySelector('a-scene canvas');
+            if (!video || !video.videoWidth || !lienzo) return;
 
-    <a-entity camera></a-entity>
+            ajustarEscena();
 
-</a-scene>
+            const rect = video.getBoundingClientRect();
+            const rectLienzo = lienzo.getBoundingClientRect();
 
-<script>
-    const diagnostico = document.createElement('div');
-
-    diagnostico.style.cssText = `
-        position: fixed;
-        top: 10px;
-        left: 10px;
-        z-index: 99999;
-        background: black;
-        color: lime;
-        padding: 10px;
-        font: 13px monospace;
-        white-space: pre-line;
-    `;
-
-    diagnostico.textContent = 'Esperando cámara...';
-    document.body.appendChild(diagnostico);
-
-    setInterval(() => {
-        const video = document.querySelector('#arjs-video');
-
-        if (!video || !video.videoWidth) return;
-
-        const rect = video.getBoundingClientRect();
-        const lienzo = document.querySelector('a-scene canvas');
-        const rectLienzo = lienzo.getBoundingClientRect();
-        const estiloLienzo = getComputedStyle(lienzo);
-
-        diagnostico.textContent =
-            'VIDEO REAL: ' + video.videoWidth + ' x ' + video.videoHeight +
-            '\nPOSICIÓN X: ' + rect.left +
-            '\nPOSICIÓN Y: ' + rect.top +
-            '\nANCHO: ' + rect.width +
-            '\nALTO: ' + rect.height +
-            '\nPANTALLA: ' + innerWidth + ' x ' + innerHeight +
-            '\nCLIENTE: ' + document.documentElement.clientWidth + ' x ' + document.documentElement.clientHeight +
-            '\nDPR: ' + devicePixelRatio +
-            '\nESTILO VIDEO: ' + video.style.width + ' / ' + video.style.height +
-            '\nVENTANA VISUAL: ' + (visualViewport ? visualViewport.width + ' x ' + visualViewport.height : 'No disponible') +
-            '\nESCALA VISUAL: ' + (visualViewport ? visualViewport.scale : 'No disponible') +
-            '\nLIENZO: ' + rectLienzo.width + ' x ' + rectLienzo.height +
-            '\nPOSICIÓN LIENZO: ' + rectLienzo.left + ' / ' + rectLienzo.top +
-            '\nESTILO LIENZO: ' + estiloLienzo.width + ' / ' + estiloLienzo.height +
-            '\nTRANSFORM LIENZO: ' + estiloLienzo.transform;
-    }, 500);
-</script>
-
-<!--
-<a-scene
-    embedded
-    arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; sourceWidth: 1280; sourceHeight: 720; displayWidth: 1280; displayHeight: 720; debugUIEnabled: false;"
-    renderer="antialias: true;">
-
-    <a-marker preset="hiro" emitevents="true" control-prisma>
-    </a-marker>
-
-    <a-entity camera>
-        <a-cylinder id="prisma"
-            giro-tactil
-            radius="0.7"
-            height="1.4"
-            segments-radial="3"
-            material="color: yellow; side: double"
-            position="0 0 -3"
-            visible="false">
-        </a-cylinder>
-    </a-entity>
-
-</a-scene>
--->
+            diagnostico.textContent =
+                `VIDEO REAL: ${video.videoWidth} x ${video.videoHeight}\n` +
+                `VIDEO RECT: ${rect.width.toFixed(0)} x ${rect.height.toFixed(0)} (${rect.left.toFixed(0)}, ${rect.top.toFixed(0)})\n` +
+                `LIENZO RECT: ${rectLienzo.width.toFixed(0)} x ${rectLienzo.height.toFixed(0)}\n` +
+                `PANTALLA: ${innerWidth} x ${innerHeight} | DPR: ${devicePixelRatio}`;
+        }, 500);
+    </script>
 </body>
 </html>
+
