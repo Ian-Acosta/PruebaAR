@@ -142,10 +142,60 @@
             z-index: 2 !important;
             background: transparent !important;
         }
+
+        /*-----------*/
+        #menu-temas {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            background: #183b5b;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        #menu-temas h2 {
+            margin-bottom: 0;
+        }
+
+        #menu-temas p {
+            margin-top: 0;
+        }
+
+        #menu-temas button {
+            width: 100%;
+            max-width: 350px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: #183b5b;
+            font-size: 16px;
+            font-weight: bold;
+        }
     </style>
 </head>
 
 <body>
+
+    <div id="menu-temas">
+        <h2>Realidad Aumentada</h2>
+        <p>Selecciona un tema de trigonometría:</p>
+
+        <button data-tema="razones">Razones trigonométricas</button>
+        <button data-tema="senos">Ley de los Senos</button>
+        <button data-tema="cosenos">Ley de los Cosenos</button>
+        <button data-tema="heron">Fórmula de Herón</button>
+        <button data-tema="pitagoras">Teorema de Pitágoras</button>
+        <button data-tema="semejanza">Semejanza de triángulos</button>
+    </div>
+
     <a-scene
         vr-mode-ui="enabled: false"
         arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; debugUIEnabled: false;"
@@ -184,6 +234,18 @@
         
         estado.textContent = 'Buscando marcador...';
         document.body.appendChild(estado);
+
+        const menuTemas = document.getElementById('menu-temas');
+
+        document.querySelectorAll('#menu-temas button').forEach(boton => {
+            boton.addEventListener('click', () => {
+                const tema = boton.dataset.tema;
+            
+                menuTemas.style.display = 'none';
+                estado.textContent = 'Tema seleccionado: ' + boton.textContent +
+                    '. Buscando marcador...';
+            });
+        });
         
         marcador.addEventListener('markerFound', () => {
             estado.textContent = '¡Marcador detectado!';
