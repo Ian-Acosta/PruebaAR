@@ -166,5 +166,33 @@
 
         <a-entity camera></a-entity>
     </a-scene>
+
+    <script>
+        const marcador = document.querySelector('a-marker');
+        
+        const estado = document.createElement('div');
+        estado.style.cssText = `
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 99999;
+            background: black;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+        `;
+        
+        estado.textContent = 'Buscando marcador...';
+        document.body.appendChild(estado);
+        
+        marcador.addEventListener('markerFound', () => {
+            estado.textContent = '¡Marcador detectado!';
+        });
+    
+        marcador.addEventListener('markerLost', () => {
+            estado.textContent = 'Marcador perdido';
+        });
+    </script>
+
 </body>
 </html>
