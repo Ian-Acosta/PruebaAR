@@ -201,17 +201,89 @@
         arjs="sourceType: webcam; facingMode: environment; trackingMethod: best; debugUIEnabled: false;"
         renderer="antialias: true; alpha: true;">
 
-        <!--<a-marker preset="hiro" emitevents="true" control-prisma>-->
         <a-marker preset="hiro">
-            <a-cylinder
-                id="prisma"
-                giro-tactil
-                radius="0.7"
-                height="1.4"
-                segments-radial="3"
-                material="color: yellow; side: double"
-                position="0 0.7 0">
-            </a-cylinder>
+
+            <!-- Modelo original -->
+            <a-entity id="modelo-prisma" giro-tactil>
+                <a-cylinder
+                    radius="0.7"
+                    height="1.4"
+                    segments-radial="3"
+                    material="color: yellow; side: double"
+                    position="0 0.7 0">
+                </a-cylinder>
+            </a-entity>
+        
+            <!-- Triángulo de razones trigonométricas -->
+            <a-entity id="modelo-razones" giro-tactil visible="false">
+            
+                <!-- Cateto adyacente -->
+                <a-cylinder
+                    radius="0.025"
+                    height="1.6"
+                    position="0 0.05 0"
+                    rotation="0 0 90"
+                    material="color: #2196F3">
+                </a-cylinder>
+            
+                <!-- Cateto opuesto -->
+                <a-cylinder
+                    radius="0.025"
+                    height="1.2"
+                    position="0.8 0.65 0"
+                    material="color: #4CAF50">
+                </a-cylinder>
+            
+                <!-- Hipotenusa -->
+                <a-cylinder
+                    radius="0.025"
+                    height="2"
+                    position="0 0.6 0"
+                    rotation="0 0 53.13"
+                    material="color: #FFC107">
+                </a-cylinder>
+            
+                <!-- Vértices -->
+                <a-sphere position="-0.8 0.05 0" radius="0.06" color="white"></a-sphere>
+                <a-sphere position="0.8 0.05 0" radius="0.06" color="white"></a-sphere>
+                <a-sphere position="0.8 1.25 0" radius="0.06" color="white"></a-sphere>
+            
+                <!-- Nombres de los lados -->
+                <a-text
+                    value="Cateto adyacente"
+                    position="-0.8 -0.15 0.05"
+                    color="white"
+                    align="center"
+                    width="2.5">
+                </a-text>
+            
+                <a-text
+                    value="Cateto opuesto"
+                    position="1 0.65 0.05"
+                    color="white"
+                    align="left"
+                    width="2.5">
+                </a-text>
+            
+                <a-text
+                    value="Hipotenusa"
+                    position="-0.1 0.9 0.05"
+                    rotation="0 0 37"
+                    color="white"
+                    align="center"
+                    width="2">
+                </a-text>
+            
+                <!-- Ángulo de referencia -->
+                <a-text
+                    value="A"
+                    position="-0.65 0.2 0.05"
+                    color="red"
+                    width="1">
+                </a-text>
+            
+            </a-entity>
+        
         </a-marker>
 
         <a-entity camera></a-entity>
@@ -240,6 +312,9 @@
         document.querySelectorAll('#menu-temas button').forEach(boton => {
             boton.addEventListener('click', () => {
                 const tema = boton.dataset.tema;
+            
+                document.getElementById('modelo-prisma').setAttribute('visible', tema !== 'razones');
+                document.getElementById('modelo-razones').setAttribute('visible', tema === 'razones');
             
                 menuTemas.style.display = 'none';
                 estado.textContent = 'Tema seleccionado: ' + boton.textContent +
