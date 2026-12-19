@@ -117,22 +117,28 @@
             overflow: hidden;
             background: #000;
         }
-
+    
         #arjs-video {
             position: fixed !important;
-            inset: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
+            top: 0 !important;
+            left: 0 !important;
+            margin: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
             object-fit: cover !important;
             z-index: 1 !important;
         }
-
+    
         a-scene,
         a-scene canvas {
             position: fixed !important;
-            inset: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
+            top: 0 !important;
+            left: 0 !important;
+            margin: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
             z-index: 2 !important;
             background: transparent !important;
         }
